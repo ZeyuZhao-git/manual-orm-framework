@@ -1,4 +1,4 @@
-package cn.zeke.middleware.ormFramework.test.po;
+package cn.zeke.middleware.ormframework.test.po;
 
 import java.time.LocalDateTime;
 

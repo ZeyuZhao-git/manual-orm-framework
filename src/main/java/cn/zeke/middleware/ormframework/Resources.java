@@ -1,4 +1,4 @@
-package cn.zeke.middleware.ormFramework;
+package cn.zeke.middleware.ormframework;
 
 import java.io.IOException;
 import java.io.InputStream;

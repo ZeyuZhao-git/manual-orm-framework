@@ -1,17 +1,17 @@
-package cn.zeke.middleware.ormFramework;
+package cn.zeke.middleware.ormframework;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.sql.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.Date;
 
 /**
  * @author zeyuzhao
  * @date 12/3/25 PM2:01
- * @description Description of the Class
+ * @description In the DefaultSqlSession class, methods use the database connection (Connection)
+ * and mapperElement (which contains all XNode instances from the XML file) to obtain a PreparedStatement
+ * and execute SQL statements. Then, the resulting data is converted into the target object.
  */
 public class DefaultSqlSession implements SqlSession {
 
@@ -100,7 +100,8 @@ public class DefaultSqlSession implements SqlSession {
                 for (int i = 1; i <= columnCount; i++) {
                     String columnName = metaData.getColumnName(i);
                     Object value = resultSet.getObject(columnName);
-                    String setMethod = "set" + columnName.substring(0, 1).toUpperCase() + columnName.substring(1);
+                    String setMethod = "set" + columnName.substring(0, 1)
+                            .toUpperCase() + columnName.substring(1);
                     Method method = clazz.getMethod(setMethod, value.getClass());
                     method.invoke(object, value);
                 }
@@ -112,7 +113,9 @@ public class DefaultSqlSession implements SqlSession {
         return objects;
     }
 
-    private void buildParameter(PreparedStatement preparedStatement, Object parameter, Map<Integer, String> parameterMap) throws SQLException, IllegalAccessException {
+    private void buildParameter(PreparedStatement preparedStatement,
+                                Object parameter,
+                                Map<Integer, String> parameterMap) throws SQLException, IllegalAccessException {
 
         int size = parameterMap.size();
         // 单个参数
@@ -139,7 +142,8 @@ public class DefaultSqlSession implements SqlSession {
 
         Map<String, Object> fieldMap = new HashMap<>();
         // 对象参数
-        Field[] declaredFields = parameter.getClass().getDeclaredFields();
+        Field[] declaredFields = parameter.getClass()
+                .getDeclaredFields();
         for (Field field : declaredFields) {
             String name = field.getName();
             field.setAccessible(true);

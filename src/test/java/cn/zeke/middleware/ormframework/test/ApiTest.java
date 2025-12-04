@@ -1,10 +1,10 @@
-package cn.zeke.middleware.ormFramework.test;
+package cn.zeke.middleware.ormframework.test;
 
-import cn.zeke.middleware.ormFramework.test.po.User;
-import cn.zeke.middleware.ormFramework.DefaultSqlSessionFactoryBuilder;
-import cn.zeke.middleware.ormFramework.Resources;
-import cn.zeke.middleware.ormFramework.SqlSession;
-import cn.zeke.middleware.ormFramework.SqlSessionFactory;
+import cn.zeke.middleware.ormframework.test.po.User;
+import cn.zeke.middleware.ormframework.DefaultSqlSessionFactoryBuilder;
+import cn.zeke.middleware.ormframework.Resources;
+import cn.zeke.middleware.ormframework.SqlSession;
+import cn.zeke.middleware.ormframework.SqlSessionFactory;
 import com.alibaba.fastjson.JSON;
 import org.junit.Test;
 

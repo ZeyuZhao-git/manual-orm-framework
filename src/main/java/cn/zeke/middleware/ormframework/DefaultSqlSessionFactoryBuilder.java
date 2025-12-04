@@ -1,4 +1,4 @@
-package cn.zeke.middleware.ormFramework;
+package cn.zeke.middleware.ormframework;
 
 import org.dom4j.Document;
 import org.dom4j.DocumentException;
